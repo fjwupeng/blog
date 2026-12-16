@@ -17,10 +17,10 @@ const displayDate = (value: string) =>
     day: 'numeric',
   });
 const abilities = [
-  { icon: 'tabler:code', title: '全栈开发', description: '从需求到上线的完整交付能力' },
-  { icon: 'tabler:cube', title: '产品创造', description: '把真实问题转化为可用产品' },
-  { icon: 'tabler:bulb', title: '独立思考', description: '分享对 AI、技术和商业的判断' },
-  { icon: 'tabler:chart-line', title: '持续成长', description: '记录过程、成果、失败与复盘' },
+  { icon: 'tabler:device-mobile', title: '小程序与 App', description: '适配不同平台的使用习惯' },
+  { icon: 'tabler:bulb', title: 'AI 应用落地', description: '把 AI 接入日常业务流程' },
+  { icon: 'tabler:code', title: 'Java 后端开发', description: '开发业务接口与后台服务' },
+  { icon: 'tabler:cube', title: '软件定制', description: '从需求梳理到上线交付' },
 ];
 ---
 
@@ -48,8 +48,8 @@ const abilities = [
         <div class="builder-label"><span></span>INDEPENDENT BUILDER</div>
         <h1 id="hero-heading">你好，我是吴鹏。<br /><span>保持好奇，持续创造。</span></h1>
         <p>
-          一名全栈开发者，热爱技术和产品，正在利用 AI 探索独立创业的更多可能。<br
-          />这里记录我的项目、思考、实验，以及从想法到产品的真实过程。
+          我擅长开发多平台小程序和 App，也做 AI 应用落地和 Java 后端开发。<br
+          />有具体的业务需求，我可以从梳理流程到上线交付，全程为你定制软件。
         </p>
         <div class="hero-buttons">
           <a class="hero-primary" href="/about/">了解我<Icon name="tabler:arrow-right" /></a><a
@@ -82,12 +82,10 @@ const abilities = [
   <div class="home-wrap">
     <section class="home-overview">
       <section class="home-about">
-        <div class="home-label"><Icon name="tabler:focus-2" />关于我</div><h2>一个热爱创造的独立开发者</h2><p>
-          我是一名全栈开发者，拥有电商、SaaS、医疗等领域的项目经验。<br />我喜欢从零构建产品，也持续探索 AI
-          对软件开发和互联网创业带来的新机会。
+        <div class="home-label"><Icon name="tabler:focus-2" />关于我</div><h2>从需求到上线的全栈开发者</h2><p>
+          我会先和你梳理谁在用、要完成什么，再一起确定哪些功能放在小程序或 App 里，哪些交给后台处理。
         </p><p>
-          我相信，一个人也可以借助技术和 AI，做出真正有价值的产品。<br
-          />这个网站记录我的技术实践、产品开发、创业思考和成长过程。
+          对于整理资料、撰写内容这类重复工作，我也会评估哪些步骤适合用 AI 辅助。我有 SaaS、电商和医疗领域的项目经验。
         </p><a class="home-link about-link" href="/about/">了解更多关于我<Icon name="tabler:arrow-right" /></a>
       </section>
       <div class="home-work">
@@ -97,6 +95,18 @@ const abilities = [
           >
         </div>
         <div class="work-cards">
+          <article class="work-card">
+            <span class="work-status research">研究中</span><div class="work-title">
+              <span class="work-icon blue"><Icon name="tabler:stack-2-filled" /></span><div>
+                <h3>AI 企业增长项目</h3><p>帮助企业统一管理信息并提升传播效率</p>
+              </div>
+            </div><p class="work-description">
+              正在研究如何通过 AI 帮助企业管理品牌信息、多渠道内容分发，并持续验证搜索与品牌表现。
+            </p><ul class="work-tags" aria-label="项目标签"><li>AI 应用</li><li>内容分发</li><li>品牌监测</li></ul><a
+              class="home-link"
+              href={`/experiments/${experiment.slug}/`}>查看实验进展<Icon name="tabler:arrow-right" /></a
+            >
+          </article>
           <article class="work-card">
             <span class="work-status live">已上线</span><div class="work-title">
               <span class="work-icon orange"><Icon name="tabler:radar-2" /></span><div>
@@ -111,22 +121,7 @@ const abilities = [
               rel="noopener noreferrer">访问官网<Icon name="tabler:external-link" /></a
             >
           </article>
-          <article class="work-card">
-            <span class="work-status research">研究中</span><div class="work-title">
-              <span class="work-icon blue"><Icon name="tabler:stack-2-filled" /></span><div>
-                <h3>AI 企业增长项目</h3><p>帮助企业统一管理信息并提升传播效率</p>
-              </div>
-            </div><p class="work-description">
-              正在研究如何通过 AI 帮助企业管理品牌信息、多渠道内容分发，并持续验证搜索与品牌表现。
-            </p><ul class="work-tags" aria-label="项目标签"><li>AI 应用</li><li>内容分发</li><li>品牌监测</li></ul><a
-              class="home-link"
-              href={`/experiments/${experiment.slug}/`}>查看实验进展<Icon name="tabler:arrow-right" /></a
-            >
-          </article>
         </div>
-        <p>
-          比如，跟卖雷达是我围绕亚马逊跟卖场景推进的一项工具实践。它有自己的产品入口，也有需要继续收集的使用反馈。官网可以把这些背景接起来，让一个作品成为认识我的线索。
-        </p>
       </div>
     </section>
     <section class="home-articles">

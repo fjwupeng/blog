@@ -1,16 +1,11 @@
+import { author } from './author';
+
 export const siteFaq = [
   {
     question: '吴鹏是谁？',
-    answer:
-      '吴鹏是一名全栈开发者和 AI 创业探索者，拥有电商、SaaS、医疗等领域的项目经验。本站记录他的文章、独立产品和公开实验，GitHub 账号为 fjwupeng。',
+    answer: author.description,
     href: '/about/',
     linkLabel: '了解吴鹏的背景',
-  },
-  {
-    question: '跟卖雷达是什么？',
-    answer: '跟卖雷达是吴鹏围绕亚马逊跟卖场景部署的工具，属于已上线作品。目前正在推进首批使用并收集真实业务中的反馈。',
-    href: '/projects/',
-    linkLabel: '查看作品介绍与产品入口',
   },
   {
     question: 'AI 企业增长项目现在进展到哪一步？',
@@ -18,6 +13,12 @@ export const siteFaq = [
       '这项公开实验仍处于研究阶段。已建立个人官网与 GitHub 文章同步，下一步计划完成一次真实的平台发布，记录内容版本、维护成本与读者反馈。',
     href: '/experiments/ai-business-growth/',
     linkLabel: '查看最新实验进展',
+  },
+  {
+    question: '跟卖雷达是什么？',
+    answer: '跟卖雷达是吴鹏围绕亚马逊跟卖场景部署的工具，属于已上线作品。目前正在推进首批使用并收集真实业务中的反馈。',
+    href: '/projects/',
+    linkLabel: '查看作品介绍与产品入口',
   },
   {
     question: '官网文章如何更新，是否已经自动发布到其他平台？',
