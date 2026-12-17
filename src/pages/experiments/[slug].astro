@@ -24,7 +24,11 @@ const relatedPosts = (await fetchPosts()).filter((post) => experiment.relatedPos
       >
     </div>
     <p class="lead">{experiment.description}</p>
-    <div class="prose"><h2>想验证什么</h2><p>{experiment.question}</p><p>{experiment.context}</p></div>
+    <div class="prose">
+      <h2>{experiment.storyTitle}</h2>{experiment.story.map((paragraph) => <p>{paragraph}</p>)}<h2>想验证什么</h2><p>
+        {experiment.question}
+      </p><p>{experiment.context}</p>
+    </div>
     <section class="experiment-progress" aria-labelledby="progress-heading">
       <h2 id="progress-heading">当前进展</h2>
       <ol class="milestones">
