@@ -2,10 +2,12 @@
 import { Image } from 'astro:assets';
 import certificate from '~/assets/images/feishu-fde-ai.png';
 import Layout from '~/layouts/PersonalLayout.astro';
-import { author } from '~/data/author';
+import { author, feishuCredential as cert } from '~/data/author';
+const formatDate = (date: string) =>
+  new Date(date).toLocaleDateString('zh-CN', { dateStyle: 'long', timeZone: 'Asia/Shanghai' });
 ---
 
-<Layout title="关于吴鹏" description={author.description}
+<Layout title="关于吴鹏" description={`${author.description} 本页提供吴鹏的${cert.name}证书及飞书官方验真链接。`}
   ><div class="wrap">
     <div class="page-intro">
       <div class="eyebrow">ABOUT / 关于我</div><h1>你好，我是吴鹏。</h1><p>
@@ -22,15 +24,27 @@ import { author } from '~/data/author';
         </div>
         <section id="feishu-fde" aria-labelledby="credential-heading">
           <h2 id="credential-heading">专业认证</h2>
-          <a href={certificate.src} class="credential">
-            <Image src={certificate} alt="" width={336} format="webp" loading="lazy" />
-            <span>
-              <strong>飞书生态 FDE - AI 交付工程师</strong>
-              <span>颁发于 <time datetime="2026-12-30">2026 年 12 月 30 日</time></span>
-              <span>有效至 <time datetime="2027-12-31">2027 年 12 月 31 日</time></span>
-              <span class="view-original">查看证书原图</span>
-            </span>
-          </a>
+          <div class="credential">
+            <a href={certificate.src} class="preview"
+              ><Image
+                src={certificate}
+                alt={`吴鹏的${cert.name}证书原图`}
+                width={336}
+                format="webp"
+                loading="lazy"
+              /></a
+            >
+            <div>
+              <strong>{cert.name}</strong>
+              <div>证书编号 <span>{cert.number}</span></div>
+              <div>颁发于 <time datetime={cert.issued}>{formatDate(cert.issued)}</time></div>
+              <div>有效至 <time datetime={cert.expires}>{formatDate(cert.expires)}</time></div>
+              <div class="actions">
+                <a href={cert.url}>飞书官方验真</a>
+                <a href={certificate.src}>查看证书原图</a>
+              </div>
+            </div>
+          </div>
         </section>
         <h2>我在关注什么</h2><p>
           我关注 AI
@@ -59,25 +73,29 @@ import { author } from '~/data/author';
     font-size: 14px;
     text-decoration: none;
   }
-  .credential img {
-    width: min(28%, 112px);
+  .preview {
+    flex: 0 0 min(28%, 112px);
+  }
+  .preview img {
+    display: block;
+    width: 100%;
     height: auto;
   }
-  .credential span,
-  .credential strong {
-    display: block;
+  .credential span {
+    white-space: nowrap;
   }
   .credential strong {
+    display: block;
     color: var(--ink);
     font-size: 18px;
     line-height: 1.5;
     margin-bottom: 6px;
     text-wrap: balance;
   }
-  .view-original {
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
     margin-top: 6px;
-    color: var(--blue);
-    text-decoration: underline;
-    text-underline-offset: 4px;
   }
 </style>

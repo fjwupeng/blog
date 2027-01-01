@@ -6,7 +6,7 @@ import { findLatestPosts } from '~/utils/blog';
 import { experiments } from '~/data/experiments';
 import { siteFaq } from '~/data/site-faq';
 import { homepage } from '~/data/homepage';
-import { author } from '~/data/author';
+import { author, feishuCredential as cert } from '~/data/author';
 const posts = await findLatestPosts({ count: 2 });
 const experiment = experiments[0];
 const displayDate = (value: string) =>
@@ -88,9 +88,8 @@ const abilities = [
           对于整理资料、撰写内容这类重复工作，我也会评估哪些步骤适合用 AI 辅助。我有 SaaS、电商和医疗领域的项目经验。
         </p>
         <p>
-          <a class="home-link" href="/about/#feishu-fde"
-            ><Icon name="tabler:certificate" />飞书生态 FDE - AI 交付工程师认证</a
-          >
+          <a class="home-link" href="/about/#feishu-fde"><Icon name="tabler:certificate" />{cert.name}认证</a>
+          <a class="home-link" style="margin-inline-start: 12px" href={cert.url}>飞书官方验真</a>
         </p>
         <a class="home-link about-link" href="/about/">了解更多关于我<Icon name="tabler:arrow-right" /></a>
       </section>

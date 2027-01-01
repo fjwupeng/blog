@@ -3,7 +3,7 @@ import '~/assets/styles/personal.css';
 import '~/assets/styles/home-design.css';
 import SiteSearch from '~/components/SiteSearch.astro';
 import { SITE } from 'astrowind:config';
-import { author as siteAuthor } from '~/data/author';
+import { author as siteAuthor, feishuCredential as cert } from '~/data/author';
 import { getCanonical, getPermalink } from '~/utils/permalinks';
 interface Props {
   title?: string;
@@ -52,6 +52,17 @@ const person = {
   telephone: siteAuthor.telephone,
   contactPoint: { '@type': 'ContactPoint', contactType: '交流与合作', telephone: siteAuthor.telephone },
   knowsAbout: siteAuthor.topics,
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    '@id': `${getCanonical('/about/')}#feishu-fde`,
+    name: cert.name,
+    credentialCategory: '飞书生态专业能力认证',
+    identifier: cert.number,
+    url: cert.url,
+    dateCreated: cert.issued,
+    expires: cert.expires,
+    recognizedBy: { '@type': 'Organization', name: '飞书', url: 'https://www.feishu.cn/' },
+  },
 };
 const nav = [
   ['首页', '/'],

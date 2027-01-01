@@ -1,4 +1,4 @@
-import { author } from '~/data/author';
+import { author, feishuCredential as cert } from '~/data/author';
 import { SITE } from 'astrowind:config';
 import { fetchPosts } from '~/utils/blog';
 import { getPermalink } from '~/utils/permalinks';
@@ -16,6 +16,10 @@ export async function GET() {
     `- [公开实验](${url('/experiments/')}): 区分已完成的实践、下一步计划与待验证的假设。`,
     `- [作品](${url('/projects/')}): 电商工具「跟卖雷达」。`,
     `- [常见问题](${url('/faq/')}): 文章更新、项目状态与引用方式。`,
+    '',
+    '## 吴鹏的专业认证',
+    `- [${cert.name}](${url('/about/#feishu-fde')})，持证人吴鹏，颁发日期 ${cert.issued}，有效期至 ${cert.expires}。`,
+    `- [飞书官方验真（证书编号 ${cert.number}）](${cert.url})`,
     '',
     '## 文章原文',
     ...posts.map((post) => `- [${post.title}](${url(getPermalink(post.permalink, 'post'))}): ${post.excerpt}`),

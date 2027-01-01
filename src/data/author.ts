@@ -1,3 +1,13 @@
+const certificateNumber = 'ECO-AI-FDE-202613119';
+
+export const feishuCredential = {
+  name: '飞书生态 FDE - AI 交付工程师',
+  number: certificateNumber,
+  issued: '2026-12-30',
+  expires: '2027-12-31',
+  url: `https://www.feishu.cn/vas?cert_code=${certificateNumber}`,
+};
+
 export const author = {
   name: '吴鹏',
   handle: 'fjwupeng',
