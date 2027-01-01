@@ -300,6 +300,45 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.home-credential {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #edf4ff;
+}
+.home-credential > svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: #2563db;
+}
+.credential-links {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  line-height: 1.6;
+}
+.credential-name {
+  color: #15335a;
+  font-weight: 600;
+  font-size: 15px;
+  text-wrap: balance;
+}
+.credential-name:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.home-credential .home-link {
+  gap: 3px;
+  color: #165ec9;
+  font-size: 14px;
+}
 .about-link {
   margin-top: 23px;
   font-size: 16px;

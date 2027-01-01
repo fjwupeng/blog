@@ -87,10 +87,15 @@ const abilities = [
         </p><p>
           对于整理资料、撰写内容这类重复工作，我也会评估哪些步骤适合用 AI 辅助。我有 SaaS、电商和医疗领域的项目经验。
         </p>
-        <p>
-          <a class="home-link" href="/about/#feishu-fde"><Icon name="tabler:certificate" />{cert.name}认证</a>
-          <a class="home-link" style="margin-inline-start: 12px" href={cert.url}>飞书官方验真</a>
-        </p>
+        <div class="home-credential">
+          <Icon name="tabler:rosette-discount-check" aria-hidden="true" />
+          <div class="credential-links">
+            <a class="credential-name" href="/about/#feishu-fde">{cert.name}</a>
+            <a class="home-link" href={cert.url} aria-label="飞书官方验真"
+              >官方验真<Icon name="tabler:arrow-up-right" /></a
+            >
+          </div>
+        </div>
         <a class="home-link about-link" href="/about/">了解更多关于我<Icon name="tabler:arrow-right" /></a>
       </section>
       <div class="home-work">
