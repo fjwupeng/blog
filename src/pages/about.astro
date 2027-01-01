@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import certificate from '~/assets/images/feishu-fde-ai.png';
 import Layout from '~/layouts/PersonalLayout.astro';
 import { author } from '~/data/author';
 ---
@@ -18,6 +20,18 @@ import { author } from '~/data/author';
             <a href={author.github} rel="me">GitHub：fjwupeng</a> · <a href="/contact/">公开联系方式</a>
           </p>
         </div>
+        <section id="feishu-fde" aria-labelledby="credential-heading">
+          <h2 id="credential-heading">专业认证</h2>
+          <a href={certificate.src} class="credential">
+            <Image src={certificate} alt="" width={336} format="webp" loading="lazy" />
+            <span>
+              <strong>飞书生态 FDE - AI 交付工程师</strong>
+              <span>颁发于 <time datetime="2026-12-30">2026 年 12 月 30 日</time></span>
+              <span>有效至 <time datetime="2027-12-31">2027 年 12 月 31 日</time></span>
+              <span class="view-original">查看证书原图</span>
+            </span>
+          </a>
+        </section>
         <h2>我在关注什么</h2><p>
           我关注 AI
           应用、互联网业务，以及个人品牌如何通过持续分享逐渐建立。比起只讨论一个想法，我更希望把它做出来，再观察它能否解决实际问题。
@@ -32,3 +46,38 @@ import { author } from '~/data/author';
     </div>
   </div></Layout
 >
+
+<style>
+  #feishu-fde {
+    scroll-margin-top: 96px;
+  }
+  .prose .credential {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 24px);
+    color: var(--soft);
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .credential img {
+    width: min(28%, 112px);
+    height: auto;
+  }
+  .credential span,
+  .credential strong {
+    display: block;
+  }
+  .credential strong {
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 6px;
+    text-wrap: balance;
+  }
+  .view-original {
+    margin-top: 6px;
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>
